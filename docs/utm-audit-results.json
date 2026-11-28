@@ -1,0 +1,93 @@
+{
+  "retrieved_utc": "2026-11-28T21:13:01.202600+00:00",
+  "cases": {
+    "Vancouver": {
+      "bounds": [
+        -123.0604,
+        49.2488,
+        -123.0575,
+        49.2507
+      ],
+      "requested_epsg": 26910,
+      "delivered_epsg": 26910,
+      "zip_sha256": "ce5349f5386fa149e176852c7db82c0cf4dcdaa49ccbd1006f0e0cd1bd23fe92",
+      "preview": 80,
+      "exported": 80,
+      "local_intersections": 80,
+      "preview_only": 0,
+      "export_only": 0,
+      "local_only": 0,
+      "export_only_vs_local": 0,
+      "invalid": 0,
+      "empty": 0,
+      "uniquely_paired": 80,
+      "max_preview_export_hausdorff_m": 1.2864091967241344e-06
+    },
+    "Oak Bay": {
+      "bounds": [
+        -123.32,
+        48.426,
+        -123.316,
+        48.429
+      ],
+      "requested_epsg": 26910,
+      "delivered_epsg": 26910,
+      "zip_sha256": "902281d3bae669feb3dee69c2b4efb65b891e37ccbbd87a32bd0c23112b58b48",
+      "preview": 236,
+      "exported": 236,
+      "local_intersections": 236,
+      "preview_only": 0,
+      "export_only": 0,
+      "local_only": 0,
+      "export_only_vs_local": 0,
+      "invalid": 0,
+      "empty": 0,
+      "uniquely_paired": 236,
+      "max_preview_export_hausdorff_m": 1.1666957464059283e-06
+    },
+    "Kelowna": {
+      "bounds": [
+        -119.499,
+        49.887,
+        -119.495,
+        49.889
+      ],
+      "requested_epsg": 26911,
+      "delivered_epsg": 26911,
+      "zip_sha256": "0d30f45375bfc534fa6b6ca146d5e6cd5dc9f00b7ff49cf6b2452d2a3382d0d6",
+      "preview": 37,
+      "exported": 37,
+      "local_intersections": 37,
+      "preview_only": 0,
+      "export_only": 0,
+      "local_only": 0,
+      "export_only_vs_local": 0,
+      "invalid": 0,
+      "empty": 0,
+      "uniquely_paired": 35,
+      "max_preview_export_hausdorff_m": 1.5147036373299353e-06
+    },
+    "Offshore": {
+      "bounds": [
+        -130.01,
+        50.0,
+        -130.009,
+        50.001
+      ],
+      "requested_epsg": 26909,
+      "delivered_epsg": 26909,
+      "zip_sha256": "71f29380fe21cb9807ff3e12cfd4571aa9707a800c23a6b55730053400669f40",
+      "preview": 0,
+      "exported": 0,
+      "local_intersections": 0,
+      "preview_only": 0,
+      "export_only": 0,
+      "local_only": 0,
+      "export_only_vs_local": 0,
+      "invalid": 0,
+      "empty": 0,
+      "uniquely_paired": 0,
+      "max_preview_export_hausdorff_m": null
+    }
+  }
+}
