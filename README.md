@@ -4,7 +4,7 @@ BC Parcel Explorer is an independent map tool for exploring property boundaries 
 
 ## Explore and export
 
-Choose **Draw a box** and click two opposite corners on the map, or enter the bounding coordinates. Switch **Colour parcels by** between parcel class and owner type to compare the same selection. In the parcel class view, the preview highlights SRWs in orange and other mapped interests in purple. Click a polygon to see its parcel details, including the parcel identifier (PID) and plan number where available. For lots, the popup also looks up civic address points inside the boundary.
+Choose **Draw a box** and click two opposite corners on the map. Switch **Colour parcels by** between parcel class and owner type to compare the same selection. In the parcel class view, the preview highlights SRWs in orange and other mapped interests in purple. Click a polygon to see its parcel details, including the parcel identifier (PID) and plan number where available. For lots, the popup also looks up civic address points inside the boundary.
 
 Choose **Download shapefile (.zip)** to get the full geometry of every parcel that intersects the box, including parcels that extend beyond its edges. Lots and overlapping interests are separate records in the same file. The preview and download both request **NAD83 / UTM** in metres, with the zone determined by the centre of the box.
 

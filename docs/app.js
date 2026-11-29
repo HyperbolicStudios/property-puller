@@ -54,7 +54,6 @@ async function projectPreview(features, epsg, current) {
 }
 const wfs = "https://openmaps.gov.bc.ca/geo/pub/WHSE_CADASTRE.PMBC_PARCEL_FABRIC_POLY_SVW/ows";
 const rest = "https://delivery.maps.gov.bc.ca/arcgis/rest/services/mpcm/bcgwpub/MapServer/218/query";
-const names = ["west","south","east","north"];
 const statusLine = el("status");
 const boxStyle = {color:"#16617b",weight:2,dashArray:"7 5",fill:false,interactive:false};
 let box, preview, draft, first, drawing = false, revision = 0;
@@ -212,12 +211,11 @@ async function select(bounds, zoom) {
   endDrawing();
   clearSelection();
   const current = revision;
-  const coords = [bounds.getWest(),bounds.getSouth(),bounds.getEast(),bounds.getNorth()];
-  names.forEach((key,i) => { el(key).value = coords[i]; });
   box = L.rectangle(bounds,boxStyle).addTo(map);
   if (zoom) map.fitBounds(bounds,{padding:[32,32],maxZoom:18});
   // Give both servers the same polygon in the native parcel CRS.
-  const [west,south,east,north] = coords;
+  const west = bounds.getWest(), south = bounds.getSouth();
+  const east = bounds.getEast(), north = bounds.getNorth();
   const centreLongitude = (west + east) / 2;
   const zone = Math.floor((centreLongitude + 180) / 6) + 1;
   if (zone < 7 || zone > 11) {
@@ -342,11 +340,4 @@ map.on("click",e=>{
   select(L.latLngBounds(first,e.latlng),false);
 });
 map.on("mousemove",e=>{if(drawing && first)draft.setBounds([first,e.latlng]);});
-el("bounds").oninput=()=>{endDrawing();clearSelection();statusLine.textContent="Apply coordinates to select the new box.";};
-function apply(){
-  const [w,s,e,n]=names.map(key=>el(key).valueAsNumber);
-  if(!(w>=-180 && e<=180 && s>=-85 && n<=85 && w<e && s<n)){statusLine.textContent="Enter valid coordinates with west below east and south below north.";return;}
-  select(L.latLngBounds([s,w],[n,e]),true);
-}
-el("bounds").onsubmit=e=>{e.preventDefault();apply();};
-apply();
+select(L.latLngBounds([49.2488,-123.0604],[49.2507,-123.0575]),true);
