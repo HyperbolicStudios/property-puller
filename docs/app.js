@@ -226,11 +226,13 @@ async function select(bounds, zoom) {
   }
   const epsg = 26900 + zone;
   el("export-crs").textContent = "NAD83 / UTM zone " + zone + "N (EPSG:" + epsg + ")";
-  const corners = [[west,south],[west,north],[east,north],[east,south],[west,south]];
-  statusLine.textContent = "Requesting selection coordinates from BC…";
+  // BC removes duplicate multipoint vertices. Close the ring after projection.
+  const corners = [[west,south],[west,north],[east,north],[east,south]];
+  statusLine.textContent = "Requesting selection coordinates from BCâ€¦";
   let ring;
   try {
     ring = await projectPoints(corners,4326,3005);
+    ring.push(ring[0]);
   } catch {
     if (current === revision) statusLine.textContent = "BC could not project the selection. Please try again.";
     return;

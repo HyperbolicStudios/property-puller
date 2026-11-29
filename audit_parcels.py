@@ -36,13 +36,16 @@ def records(frame, fields):
 
 def audit(bounds, reference=None):
     west, south, east, north = bounds
-    corners = [[west,south],[west,north],[east,north],[east,south],[west,south]]
+    corners = [[west,south],[west,north],[east,north],[east,south]]
     projection_url = "https://delivery.maps.gov.bc.ca/arcgis/rest/services/Utilities/Geometry/GeometryServer/project"
     projected = download(projection_url, dict(
         f="json", inSR=4326, outSR=3005, transformation=1188, transformForward="false",
         geometries=json.dumps({"geometryType":"esriGeometryMultipoint","geometries":[{"points":corners}]}),
     )).json()
-    polygon = Polygon(projected["geometries"][0]["points"])
+    points = projected["geometries"][0]["points"]
+    if len(points) != len(corners):
+        raise ValueError("Provincial geometry service returned an incomplete selection")
+    polygon = Polygon(points)
     epsg = 26901 + int(((west + east) / 2 + 180) // 6)
     params = dict(service="WFS", version="1.0.0", request="GetFeature", typeName=LAYER)
     archive = download(WFS, dict(params, CQL_FILTER=f"INTERSECTS(SHAPE,{polygon.wkt})",
