@@ -340,4 +340,6 @@ map.on("click",e=>{
   select(L.latLngBounds(first,e.latlng),false);
 });
 map.on("mousemove",e=>{if(drawing && first)draft.setBounds([first,e.latlng]);});
-select(L.latLngBounds([49.2488,-123.0604],[49.2507,-123.0575]),true);
+// Urban Systems Vancouver office, 1090 Homer Street.
+const office = L.latLng(49.2762728,-123.1211569);
+map.setView(office,16);
